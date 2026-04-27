@@ -1,0 +1,38 @@
+{
+  "name": "notepad-next",
+  "version": "1.0.0",
+  "description": "A Notepad++ clone for macOS built with Electron and Monaco Editor",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "unset ELECTRON_RUN_AS_NODE && electron .",
+    "dist": "electron-builder --mac",
+    "pack": "electron-builder --mac --dir"
+  },
+  "author": "NotepadNext",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.0",
+    "iconv-lite": "^0.6.3",
+    "monaco-editor": "^0.52.0"
+  },
+  "build": {
+    "appId": "com.notepadnext.app",
+    "productName": "NotepadNext",
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ]
+  }
+}

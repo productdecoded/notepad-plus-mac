@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d7d46;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a5c30;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="page" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f0f0f0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded background -->
+  <rect x="40" y="40" width="944" height="944" rx="180" ry="180" fill="url(#bg)"/>
+  <!-- Notepad page -->
+  <rect x="200" y="150" width="580" height="700" rx="20" ry="20" fill="url(#page)" stroke="#e0e0e0" stroke-width="3"/>
+  <!-- Page fold -->
+  <polygon points="640,150 780,150 780,280" fill="#d0d0d0" opacity="0.5"/>
+  <!-- Text lines -->
+  <rect x="260" y="250" width="400" height="12" rx="6" fill="#569CD6"/>
+  <rect x="260" y="290" width="340" height="12" rx="6" fill="#333333"/>
+  <rect x="260" y="330" width="460" height="12" rx="6" fill="#CE9178"/>
+  <rect x="260" y="370" width="300" height="12" rx="6" fill="#333333"/>
+  <rect x="260" y="410" width="420" height="12" rx="6" fill="#6A9955"/>
+  <rect x="260" y="450" width="380" height="12" rx="6" fill="#333333"/>
+  <rect x="260" y="490" width="440" height="12" rx="6" fill="#569CD6"/>
+  <rect x="260" y="530" width="280" height="12" rx="6" fill="#333333"/>
+  <rect x="260" y="570" width="360" height="12" rx="6" fill="#B5CEA8"/>
+  <rect x="260" y="610" width="320" height="12" rx="6" fill="#333333"/>
+  <!-- N++ badge -->
+  <circle cx="730" cy="730" r="130" fill="#007acc" stroke="#005a9e" stroke-width="5"/>
+  <text x="730" y="750" font-family="SF Pro Display, Helvetica, Arial" font-size="100" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">N+</text>
+</svg>

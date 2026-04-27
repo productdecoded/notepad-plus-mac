@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'unsafe-inline';">
+  <title>NotepadNext</title>
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <div id="titlebar">
+    <div id="titlebar-drag"></div>
+    <div id="app-title">NotepadNext</div>
+  </div>
+
+  <div id="tab-bar">
+    <div id="tab-container"></div>
+    <button id="new-tab-btn" title="New Tab">+</button>
+  </div>
+
+  <div id="editor-area">
+    <div id="editor-container-primary" class="editor-pane active"></div>
+    <div id="editor-splitter" class="hidden"></div>
+    <div id="editor-container-secondary" class="editor-pane hidden"></div>
+  </div>
+
+  <div id="status-bar">
+    <span id="status-position">Ln 1, Col 1</span>
+    <span id="status-selection"></span>
+    <span id="status-encoding" class="clickable" title="Click to change encoding">UTF-8</span>
+    <span id="status-eol" class="clickable" title="Click to change line ending">LF</span>
+    <span id="status-language" class="clickable" title="Click to change language">Plain Text</span>
+    <span id="status-filesize"></span>
+    <span id="status-zoom">100%</span>
+    <span id="status-macro" class="hidden">REC</span>
+  </div>
+
+  <div id="goto-line-dialog" class="dialog hidden">
+    <div class="dialog-content">
+      <label for="goto-line-input">Go to Line:</label>
+      <input type="number" id="goto-line-input" min="1" placeholder="Line number">
+      <div class="dialog-buttons">
+        <button id="goto-line-ok">Go</button>
+        <button id="goto-line-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="about-dialog" class="dialog hidden">
+    <div class="dialog-content about-content">
+      <h2>NotepadNext</h2>
+      <p class="version">Version 1.0.0</p>
+      <p>A Notepad++ inspired text editor for macOS</p>
+      <p class="credits">Built with Electron + Monaco Editor</p>
+      <button id="about-close">Close</button>
+    </div>
+  </div>
+
+  <div id="shortcuts-dialog" class="dialog hidden">
+    <div class="dialog-content shortcuts-content">
+      <h2>Keyboard Shortcuts</h2>
+      <div class="shortcuts-grid"></div>
+      <button id="shortcuts-close">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

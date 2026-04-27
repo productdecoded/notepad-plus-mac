@@ -1,0 +1,511 @@
+:root {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252526;
+  --bg-tertiary: #2d2d2d;
+  --bg-hover: #3e3e42;
+  --bg-active: #37373d;
+  --text-primary: #cccccc;
+  --text-secondary: #969696;
+  --text-muted: #6e6e6e;
+  --accent: #007acc;
+  --accent-hover: #1a8ad4;
+  --border: #3e3e42;
+  --tab-active-border: #007acc;
+  --dirty-dot: #e8a12e;
+  --scrollbar: #424242;
+  --scrollbar-hover: #555;
+  --dialog-bg: #2d2d2d;
+  --input-bg: #3c3c3c;
+  --input-border: #555;
+  --button-bg: #0e639c;
+  --button-hover: #1177bb;
+  --danger: #f44747;
+  --success: #6a9955;
+  --titlebar-height: 38px;
+  --tabbar-height: 36px;
+  --statusbar-height: 24px;
+  --rec-color: #f44747;
+}
+
+.theme-light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f3f3;
+  --bg-tertiary: #ececec;
+  --bg-hover: #e0e0e0;
+  --bg-active: #d6d6d6;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --accent: #007acc;
+  --accent-hover: #0066b8;
+  --border: #d4d4d4;
+  --tab-active-border: #007acc;
+  --dirty-dot: #e8a12e;
+  --scrollbar: #c1c1c1;
+  --scrollbar-hover: #aaa;
+  --dialog-bg: #f6f6f6;
+  --input-bg: #ffffff;
+  --input-border: #cecece;
+  --button-bg: #007acc;
+  --button-hover: #0066b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+#titlebar {
+  height: var(--titlebar-height);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  -webkit-app-region: drag;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+#titlebar-drag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+#app-title {
+  font-size: 13px;
+  color: var(--text-secondary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#tab-bar {
+  height: var(--tabbar-height);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+#tab-bar::-webkit-scrollbar {
+  height: 3px;
+}
+
+#tab-bar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 3px;
+}
+
+#tab-container {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  flex: 1;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  min-width: 100px;
+  max-width: 200px;
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  position: relative;
+  flex-shrink: 0;
+  gap: 6px;
+  transition: background-color 0.1s;
+}
+
+.tab:hover {
+  background: var(--bg-hover);
+}
+
+.tab.active {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--tab-active-border);
+}
+
+.tab-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-dirty {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dirty-dot);
+  flex-shrink: 0;
+  display: none;
+}
+
+.tab.dirty .tab-dirty {
+  display: block;
+}
+
+.tab.dirty .tab-close {
+  display: none;
+}
+
+.tab.dirty:hover .tab-dirty {
+  display: none;
+}
+
+.tab.dirty:hover .tab-close {
+  display: flex;
+}
+
+.tab-close {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.1s, color 0.1s;
+}
+
+.tab-close:hover {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+#new-tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 18px;
+  width: 36px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.1s;
+}
+
+#new-tab-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+#editor-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.editor-pane {
+  flex: 1;
+  overflow: hidden;
+}
+
+.editor-pane.hidden {
+  display: none;
+  flex: 0;
+}
+
+#editor-splitter {
+  width: 4px;
+  background: var(--border);
+  cursor: col-resize;
+  flex-shrink: 0;
+}
+
+#editor-splitter:hover {
+  background: var(--accent);
+}
+
+#editor-splitter.hidden {
+  display: none;
+}
+
+#status-bar {
+  height: var(--statusbar-height);
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #fff;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+#status-bar span {
+  padding: 0 8px;
+}
+
+#status-bar .clickable {
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.15s;
+}
+
+#status-bar .clickable:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+#status-position {
+  min-width: 100px;
+}
+
+#status-selection {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+#status-macro {
+  background: var(--rec-color);
+  border-radius: 3px;
+  padding: 1px 6px !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Context menu */
+.context-menu {
+  position: fixed;
+  background: var(--dialog-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 0;
+  min-width: 180px;
+  z-index: 1000;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.context-menu-item {
+  padding: 6px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.context-menu-item:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.context-menu-separator {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+/* Dialogs */
+.dialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.dialog-content {
+  background: var(--dialog-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  min-width: 300px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.dialog-content label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.dialog-content input {
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+.dialog-content input:focus {
+  border-color: var(--accent);
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.dialog-buttons button,
+.dialog-content > button {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  background: var(--button-bg);
+  color: #fff;
+  transition: background-color 0.15s;
+}
+
+.dialog-buttons button:hover,
+.dialog-content > button:hover {
+  background: var(--button-hover);
+}
+
+.dialog-buttons button:last-child {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.dialog-buttons button:last-child:hover {
+  background: var(--bg-active);
+}
+
+.about-content {
+  text-align: center;
+}
+
+.about-content h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.about-content .version {
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.about-content .credits {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+.shortcuts-content {
+  max-width: 500px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.shortcuts-content h2 {
+  margin-bottom: 16px;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 20px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.shortcuts-grid .shortcut-label {
+  color: var(--text-primary);
+}
+
+.shortcuts-grid .shortcut-key {
+  color: var(--text-secondary);
+  text-align: right;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 12px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* Drag and drop overlay */
+#drop-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 122, 204, 0.15);
+  border: 3px dashed var(--accent);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 998;
+  pointer-events: none;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+#drop-overlay.visible {
+  display: flex;
+}
+
+/* Bookmark gutter decoration */
+.bookmark-decoration {
+  background: var(--accent);
+  border-radius: 50%;
+  width: 8px !important;
+  height: 8px !important;
+  margin-left: 4px;
+  margin-top: 4px;
+}

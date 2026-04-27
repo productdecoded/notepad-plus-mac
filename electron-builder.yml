@@ -1,0 +1,46 @@
+appId: com.notepadnext.app
+productName: NotepadNext
+
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+  icon: assets/icon.icns
+  darkModeSupport: true
+  hardenedRuntime: false
+  gatekeeperAssess: false
+
+dmg:
+  title: NotepadNext
+  iconSize: 80
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+files:
+  - src/**/*
+  - assets/**/*
+  - "!node_modules/electron/**"
+  - "!node_modules/electron-builder/**"
+  - node_modules/monaco-editor/**
+  - node_modules/iconv-lite/**
+  - node_modules/chokidar/**
+  - node_modules/safer-buffer/**
+  - node_modules/readdirp/**
+  - node_modules/picomatch/**
+  - node_modules/braces/**
+  - node_modules/fill-range/**
+  - node_modules/to-regex-range/**
+  - node_modules/is-number/**
+
+asar: true
+
+directories:
+  output: dist

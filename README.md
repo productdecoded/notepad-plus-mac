@@ -2,6 +2,18 @@
 
 A full-featured Notepad++ clone for macOS, built with Electron and Monaco Editor.
 
+## Download
+
+Grab the latest release from the **[Releases page](../../releases/latest)**:
+
+| File | What it is |
+|------|-----------|
+| `NotepadNext-x.x.x-arm64.dmg` | macOS installer -- open, drag to Applications |
+| `NotepadNext-x.x.x-arm64-mac.zip` | Portable zip -- extract and run |
+
+> **First launch on macOS**: Since the app is not notarized, macOS Gatekeeper may
+> block it. Right-click the app > **Open** > **Open** to bypass this once.
+
 ## Features
 
 - **Tabbed multi-document interface** with drag-and-drop file opening
@@ -71,9 +83,22 @@ The built app will be in the `dist/` folder.
 | Toggle Comment      | Cmd+/         |
 | Duplicate Line      | Opt+Shift+Down|
 
+## Feedback
+
+Found a bug or have a suggestion? I'd love to hear from you:
+
+- **Open an issue** on this repo using the [Issues tab](../../issues)
+- Or reach out to me directly
+
+All feedback is welcome -- usability, missing features, crashes, or just a thumbs-up.
+
 ## Technology
 
 - **Electron** v31 -- desktop application framework
 - **Monaco Editor** -- the VS Code editor engine
 - **iconv-lite** -- character encoding conversion
 - **chokidar** -- file change watching
+
+## License
+
+MIT
